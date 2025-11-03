@@ -1,0 +1,229 @@
+/* Importing Tailwind CSS from CDN */
+@import url('https://cdn.tailwindcss.com');
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    color: #1a202c; /* Default dark text color */
+}
+
+/* --- Global Utilities --- */
+
+.container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* --- Hero Section & Menubar --- */
+
+.hero-bg {
+    background-image: url('https://images.unsplash.com/photo-1549692520-acc666922245?q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(76, 102, 159, 0.8) 0%, rgba(46, 77, 159, 0.8) 50%, rgba(21, 50, 142, 0.8) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.menubar-style {
+    background-color: rgba(26, 32, 44, 0.8);
+    border-bottom: 2px solid #3b82f6;
+    backdrop-filter: blur(10px);
+}
+
+.hover-effect {
+    color: white;
+    transition: color 0.2s ease;
+}
+
+.hover-effect:hover {
+    color: #3b82f6;
+}
+
+.contact-btn {
+    background-color: #1a202c;
+    border: 2px solid #1a202c;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.contact-btn:hover {
+    background-color: transparent;
+    color: white;
+    border-color: white;
+}
+
+.cta-btn {
+    background: linear-gradient(135deg, #1f9d55 0%, #34d399 100%);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cta-secondary-btn {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cta-secondary-btn:hover {
+    background-color: white;
+    color: #4c669f;
+}
+
+/* --- Dropdown Menu --- */
+
+.dropdown-menu {
+    display: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 150ms;
+}
+
+/* --- Course Cards --- */
+
+.card-course {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-course:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Team Section --- */
+
+.team-member-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.team-member-avatar {
+    border-radius: 50%;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-image: linear-gradient(to bottom right, #a0c9f1, #d8b4fe);
+}
+
+/* --- Template 3 Section --- */
+
+.template-3-bg {
+    background-image: url('https://images.unsplash.com/photo-1579403124614-118076615777?q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.template-3-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* --- Contact & Footer --- */
+
+.contact-form-bg {
+    background: linear-gradient(to bottom, #d8b4fe, #a0c9f1);
+}
+
+.footer-bg {
+    background-color: #1a202c;
+}
+
+/* --- Hamburger Menu for Mobile View --- */
+.hamburger {
+    display: block;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.nav-links {
+    display: none; /* Initially hidden on mobile */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(26, 32, 44, 0.9);
+    padding: 1rem 0;
+    z-index: 10;
+}
+
+.nav-links.active {
+    display: flex;
+}
+
+/* For larger screens, hide the hamburger and show the nav-links */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        background-color: transparent;
+        padding: 0;
+    }
+}
+
